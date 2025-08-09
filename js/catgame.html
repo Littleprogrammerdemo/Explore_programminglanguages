@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<body>
+<h2>Кликни котката!</h2>
+<p>Събери точки, като кликваш котката 🐱</p>
+<div id="score">Точки: 0</div>
+<div id="cat" style="position:absolute; font-size:50px; cursor:pointer;">🐱</div>
+
+<script>
+let score = 0;
+const cat = document.getElementById("cat");
+cat.onclick = () => {
+  score++;
+  document.getElementById("score").innerText = "Точки: " + score;
+};
+function moveCat() {
+  cat.style.top = Math.random() * window.innerHeight + "px";
+  cat.style.left = Math.random() * window.innerWidth + "px";
+}
+setInterval(moveCat, 800);
+</script>
+</body>
+</html>
